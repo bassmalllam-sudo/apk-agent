@@ -60,7 +60,7 @@ object ZipUtils {
                 val base = localOffset + 30 + nameBytes.size + 4
                 val pad = 4 + ((4 - (base % 4)) % 4)
                 val extra = ByteArray(pad)
-                extra[0] = 0x35; extra[1] = 0xD9 // 0xD935 little endian
+                extra[0] = 0x35.toByte(); extra[1] = 0xD9.toByte() // 0xD935 little endian
                 extra[2] = (pad - 4).toByte()
                 extra[3] = 0.toByte()
 

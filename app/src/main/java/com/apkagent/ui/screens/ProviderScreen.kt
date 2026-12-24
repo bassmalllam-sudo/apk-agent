@@ -68,6 +68,7 @@ fun ProviderScreen(
     var model by remember(config.model) { mutableStateOf(config.model) }
     var showKey by remember { mutableStateOf(false) }
     var testing by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     val current = ProviderConfig(baseUrl, apiKey, model, config.enabled)
 
@@ -140,7 +141,6 @@ fun ProviderScreen(
                     .background(Color.White)
                     .clickable(enabled = !testing) {
                         testing = true
-                        val scope = rememberCoroutineScope()
                         scope.launch {
                             onTest(current)
                                 .onSuccess { onToast(it) }
