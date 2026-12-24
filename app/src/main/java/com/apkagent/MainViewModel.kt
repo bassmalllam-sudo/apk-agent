@@ -33,7 +33,8 @@ import java.io.File
 class MainViewModel(private val app: ApkAgentApp) : ViewModel() {
     private val store get() = app.settingsStore
 
-    val settings: StateFlow<AppSettings> = MutableStateFlow(AppSettings()).asStateFlow()
+    private val _settings = MutableStateFlow(AppSettings())
+    val settings: StateFlow<AppSettings> = _settings.asStateFlow()
 
     private val _state = MutableStateFlow<AgentState>(AgentState.Idle)
     val state: StateFlow<AgentState> = _state.asStateFlow()
@@ -74,7 +75,7 @@ class MainViewModel(private val app: ApkAgentApp) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            store.settings.collect { (settings as MutableStateFlow).value = it }
+            store.settings.collect { _settings.value = it }
         }
     }
 
