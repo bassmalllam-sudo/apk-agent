@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Local config
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# Logs
+*.log
