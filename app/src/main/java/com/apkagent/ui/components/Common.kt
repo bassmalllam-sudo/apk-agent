@@ -111,7 +111,9 @@ fun SectionCard(
             .border(1.dp, Line, RoundedCornerShape(24.dp))
             .then(clickable)
             .padding(18.dp),
-    ) { content() }
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) { content() }
+    }
 }
 
 @Composable
