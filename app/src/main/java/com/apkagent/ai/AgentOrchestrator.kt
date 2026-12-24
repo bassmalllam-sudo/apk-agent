@@ -30,7 +30,7 @@ class AgentOrchestrator(
     suspend fun run(userRequest: String) {
         totalToolCalls = 0
         require(settings.provider.apiKey.isNotBlank() || settings.provider.baseUrl.isNotBlank()) {
-            "أضِط مزود الذكاء الاصطناعي من الإعدادات أولاً"
+            "أضف مزود الذكاء الاصطناعي من الإعدادات أولاً"
         }
         require(settings.provider.model.isNotBlank()) { "اسم الموديل فارغ" }
 
